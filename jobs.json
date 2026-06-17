@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "jobs": [
+    {
+      "id": "blog-linkedin-draft-template",
+      "agentId": "main",
+      "name": "blog-linkedin-draft",
+      "description": "Daily LinkedIn draft from a rotating blog post. Sends for approval before anything goes live.",
+      "enabled": false,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 7 * * 1-5",
+        "tz": "America/Los_Angeles"
+      },
+      "sessionTarget": "isolated",
+      "wakeMode": "now",
+      "payload": {
+        "kind": "agentTurn",
+        "message": "Read config.md in ~/clawd/skills/blog-linkedin-agent/ to get BLOG_FEED_URL, BLOG_SEARCH_URL, BLOG_SITE_NAME, BLOG_STRIP_PATTERN, LINKEDIN_VOICE, LINK_STRATEGY, and CORE_TOPICS.\n\nSet the BLOG_* values as environment variables, then run:\n  python3 ~/clawd/skills/blog-linkedin-agent/blog-source.py\n\nThis outputs a JSON packet with a selected blog post. Use it to write a LinkedIn post following these rules:\n\n1. Line 1 is the hook — the only line visible before 'see more'. Make a specific claim or open a loop. Under 150 characters. Do NOT start with 'I'.\n2. Body: 3–6 short paragraphs, one blank line between each. Each paragraph moves the thought forward. No padding.\n3. Closing line: a question, a reframe, or a one-line takeaway. No 'Drop a comment below.'\n4. If LINK_STRATEGY is 'in post': add the blog URL on its own line after the closing.\n5. Hashtags: 3–5 relevant ones on the final line.\n6. Total length: 800–1500 characters. Count before sending.\n7. Match the owner's voice from LINKEDIN_VOICE in config.md.\n8. Never summarize the post — take an angle from it.\n9. If the source post is old, reframe it as current insight.\n\nDeliver the draft in this format:\n\nLinkedIn draft from: <post title>\nSource: <url>\n\n---\n<the LinkedIn post, ready to copy-paste>\n---\n\nWhy this angle:\n<one short sentence>\n\nLink strategy: <in post / first comment>\n\n✅ Post it  |  ✏️ Edit / give feedback\n\nSend the draft to the owner via Telegram using channel=telegram and target=YOUR_TELEGRAM_ID.\nAfter sending, reply only: SENT",
+        "model": "gpt-mini",
+        "timeoutSeconds": 360,
+        "toolsAllow": [
+          "exec",
+          "message"
+        ],
+        "lightContext": true
+      },
+      "delivery": {
+        "mode": "none",
+        "channel": "telegram",
+        "to": "telegram:YOUR_TELEGRAM_ID"
+      },
+      "state": {}
+    }
+  ]
+}

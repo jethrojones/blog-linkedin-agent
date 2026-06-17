@@ -1,0 +1,19 @@
+# Agent memory (local to your install)
+memory/*
+!memory/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.env
+
+# macOS
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
+
+# Claude Code local settings
+.claude/
